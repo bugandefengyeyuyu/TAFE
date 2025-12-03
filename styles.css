@@ -1,0 +1,306 @@
+/* 1. 全局重置：清除默认边距和内边距，统一盒模型 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. 基础样式：设置全局字体、背景色和文本颜色，确保可读性 */
+body {
+  font-family: 'Inter', sans-serif; /* 本地字体（若未安装，浏览器会自动适配系统无衬线字体） */
+  line-height: 1.6;
+  background-color: #f8fafc;
+  color: #334155;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. 导航栏样式：居中固定，响应式设计 */
+.navbar {
+  background-color: #1E3A8A; /* 主色 */
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto; /* 居中导航栏 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+/* 4. Logo样式：替换网络图片为本地色块+文字（无需网络） */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+/* Logo图标：本地色块容器 */
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background-color: #F97316; /* 次色 */
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+/* 5. 导航链接样式：横向排列， hover效果 */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease; /* 过渡动画 */
+}
+
+/* 6. 悬停按钮/链接效果：颜色变化+缩放，符合要求 */
+.nav-links a:hover, .btn-hover:hover {
+  color: #F97316; /* 次色 */
+  transform: scale(1.05);
+}
+
+/* 7. 页面容器：居中布局，控制最大宽度 */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  flex: 1;
+}
+
+/* 8. 页面标题样式：居中，主色，底部间距 */
+.page-title {
+  text-align: center;
+  color: #1E3A8A;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* 9. 页脚样式：固定底部，居中，包含全名 */
+.footer {
+  background-color: #1E3A8A;
+  color: white;
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: auto;
+}
+
+.footer p {
+  font-size: 0.9rem;
+}
+
+/* 10. 图片画廊样式（4x4表格/网格）：替换网络图片为本地色块容器 */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.gallery-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  padding: 1rem;
+  background-color: white;
+}
+
+/* 画廊图片占位：本地色块+文字 */
+.gallery-img-placeholder {
+  width: 100%;
+  height: 150px;
+  background-color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* 11. 表格样式：4x4，居中，边框 */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.table th, .table td {
+  border: 1px solid #e2e8f0;
+  padding: 1rem;
+  text-align: center;
+}
+
+.table th {
+  background-color: #1E3A8A;
+  color: white;
+}
+
+/* 12. 流程图容器：盒模型居中，本地色块占位 */
+.flowchart-container {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.flowchart {
+  max-width: 800px;
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: white;
+}
+
+/* 流程图图片占位：本地色块+文字说明 */
+.flowchart-placeholder {
+  width: 100%;
+  height: 300px;
+  background-color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  text-align: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* 13. 产品列表样式（至少10个产品）：替换网络图片为本地色块 */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.product-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+  padding: 1rem;
+}
+
+/* 产品图片占位：本地色块+文字 */
+.product-img-placeholder {
+  width: 100%;
+  height: 200px;
+  background-color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.product-item h3 {
+  color: #1E3A8A;
+  margin-bottom: 0.5rem;
+}
+
+/* 14. 博客列表样式：替换网络图片为本地色块 */
+.blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.blog-post {
+  display: flex;
+  gap: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+  padding: 1rem;
+}
+
+/* 博客图片占位：本地色块+文字 */
+.blog-img-placeholder {
+  width: 200px;
+  height: 150px;
+  background-color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.blog-content h3 {
+  color: #1E3A8A;
+  margin-bottom: 0.5rem;
+}
+
+.blog-content a {
+  color: #F97316;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* 15. 按钮样式：悬停效果 */
+.btn-hover {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  background-color: #1E3A8A;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* 16. 地图容器样式：替换网络地图为本地色块+文字说明 */
+.map-container {
+  width: 100%;
+  height: 400px;
+  margin: 2rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background-color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* 17. 首页Hero区域图片占位：本地色块+文字 */
+.hero-img-placeholder {
+  width: 100%;
+  height: 300px;
+  background-color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+}
